@@ -29,7 +29,12 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'
-          bundler-cache: true
+          # no committed Gemfile.lock: the bundle resolves live git mains,
+          # and deployment mode hard-requires a lockfile (exit 16)
+          bundler-cache: false
+
+      - name: Bundle install (live resolution, no lock)
+        run: bundle install
 
       - name: Cache or generate Metanorma XML
         uses: actions-mn/build-and-publish@v2
